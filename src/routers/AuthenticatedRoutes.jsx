@@ -1,9 +1,11 @@
 import { Navigate, Outlet } from "react-router"
+import { useAuth } from "../context/authContext"
 
 
 export function AuthenticatedRoutes() {
-    const isAuthenticated = true
-    if (isAuthenticated) {
+
+    const {user} = useAuth()
+    if (user) {
         return <Outlet />
     }
     
@@ -11,8 +13,9 @@ export function AuthenticatedRoutes() {
 }
 
 export function AuthenticatedLoginRoutes () {
-    const isAuthenticated = false
+    const {user} = useAuth()
+
     return(
-        (isAuthenticated)?<Navigate to='/account'/>:<Outlet />
+        (user)?<Navigate to='/account'/>:<Outlet />
     )
 }

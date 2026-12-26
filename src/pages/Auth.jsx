@@ -2,13 +2,44 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
+import { loginUser } from "../services/authApi";
+import { useForm } from "react-hook-form";
+import { useAuth } from "../context/authContext";
 
 export default function Auth() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    defaultValues: {
+      username: "",
+      password: "",
+    },
+  });
+
   const navigate = useNavigate();
-  const [ isVisible, setIsVisible ] = useState(false);
+
+  const {setUser} = useAuth()
+
+
+  const [isVisible, setIsVisible] = useState(false);
+  const [apiError, setApiError] = useState("");
+
+  const submitForm = async (data) => {
+    try {
+      setApiError("");
+
+      const user = await loginUser(data);
+      setUser(user);
+
+      navigate("/");
+    } catch (error) {
+      setApiError(
+        error.response?.data?.message || "Login failed. Please try again."
+      );
+    }
+  };
 
   return (
     <div className="auth-page">
@@ -19,7 +50,9 @@ export default function Auth() {
         />
         <div className="auth-art-copy">
           <span className="eyebrow">GOOD THINGS START HERE</span>
-          <h2>A little more<br /><em>you, every day.</em></h2>
+          <h2>
+            A little more<br /><em>you, every day.</em>
+          </h2>
         </div>
       </div>
 
@@ -29,34 +62,68 @@ export default function Auth() {
           <h1>Good to see you.</h1>
           <p>Sign in to pick up right where you left off.</p>
 
-          <form>
+          <form onSubmit={handleSubmit(submitForm)}>
             <label>
-              Email address
+              Username
               <div className="input-icon">
                 <Mail size={17} />
-                <input type="email" required placeholder="Email address"
-                  value={email} onChange={(e) => setEmail(e.target.value)} />
+                <input
+                  type="text"
+                  placeholder="Username"
+                  autoComplete="off"
+                  {...register("username", {
+                    required: "Username is required",
+                  })}
+                />
               </div>
+              {errors.username && (
+                <p className="form-error">{errors.username.message}</p>
+              )}
             </label>
+
             <label>
               Password
               <div className="input-icon">
                 <Lock size={17} />
-                <input type={isVisible?"text":'password'} required placeholder="Password"
-                  value={password} onChange={(e) => setPassword(e.target.value)} />
-                <span onClick={()=>setIsVisible(prev => !prev)}>{isVisible===true?<EyeOff size={16} />:<Eye size={16} />}</span>
+                <input
+                  type={isVisible ? "text" : "password"}
+                  placeholder="Password"
+                  autoComplete="current-password"
+                  {...register("password", {
+                    required: "Password is required",
+                  })}
+                />
+
+                <span onClick={() => setIsVisible((prev) => !prev)}>
+                  {isVisible ? <EyeOff size={16} /> : <Eye size={16} />}
+                </span>
               </div>
+              {errors.password && (
+                <p className="form-error">{errors.password.message}</p>
+              )}
             </label>
-            {error && <p className="form-error" role="alert">{error}</p>}
-            <button type="submit" className="btn btn-dark auth-submit">Sign in ↗</button>
+
+            {apiError && (
+              <p className="form-error" role="alert">
+                {apiError}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="btn btn-dark auth-submit"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Signing in..." : "Sign in ↗"}
+            </button>
           </form>
 
           <div className="auth-switch">
             New around here? <Link to="/register">Create an account</Link>
           </div>
+
           <small className="demo-note">
-            Demo only: any valid email and a password of 6+ characters will work.
-            Use an email containing “admin” to preview the admin role.
+            Demo credentials: username: emilys, password: emilyspass
           </small>
         </div>
       </div>
