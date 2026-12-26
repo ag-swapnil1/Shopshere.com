@@ -1,6 +1,212 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
 @import "tailwindcss";
 
+/* Dark theme: load AFTER your main stylesheet.
+   Enable with <html data-theme="dark">. Uses native CSS nesting. */
+
+:root[data-theme="dark"] {
+    --bg: #121613;
+    --surface: #1a201b;
+    --surface-2: #222a23;
+    --line: #2e372f;
+    --text: #e8ebe3;
+    --muted: #a3aa9c;
+    --accent: #a9bf9c;
+    --on-accent: #142018;
+    --danger: #e39a8e;
+
+    color-scheme: dark;
+    color: var(--text);
+    background: var(--bg);
+
+    /* Page surfaces */
+    .site-header,
+    .main-nav { background: var(--bg); }
+
+    .announcement { background: #1f2d24; }
+
+    .footer,
+    .order-summary,
+    .account-side,
+    .admin-stats > div,
+    .payment-placeholder { background: var(--surface); }
+
+    .editorial,
+    .account-welcome,
+    .product-image-wrap,
+    .detail-image,
+    .cart-item > img,
+    .empty-icon,
+    .admin-add,
+    .admin-table th { background: var(--surface-2); }
+
+    .bottom-cta { background: #1d2a21; }
+
+    /* Borders */
+    .site-header,
+    .main-nav,
+    .search-box,
+    .search-box kbd,
+    .trust-strip,
+    .catalog-banner,
+    .filters,
+    .filter-search,
+    .results-top select,
+    .form-grid select,
+    .form-grid input,
+    .input-icon,
+    .detail-rule,
+    .detail-perks,
+    .quantity-control,
+    .wish-detail,
+    .cart-items,
+    .cart-item,
+    .order-summary > div,
+    .checkout-product,
+    .footer-bottom,
+    .newsletter form,
+    .text-link,
+    .account-cards a,
+    .admin-table-wrap,
+    .admin-table td,
+    .admin-add input,
+    .category-filters a { border-color: var(--line); }
+
+    .detail-rule { background: var(--line); }
+
+    .avatar-stack span { border-color: var(--bg); }
+
+    /* Inputs */
+    .search-box,
+    .filter-search,
+    .results-top select,
+    .form-grid input,
+    .form-grid select,
+    .input-icon,
+    .admin-add input {
+        background: var(--surface);
+        color: var(--text);
+    }
+
+    input { color: var(--text); }
+    input::placeholder { color: #7f877b; }
+
+    /* Muted text */
+    .main-nav a,
+    .brand > span:last-child,
+    .eyebrow,
+    .hero-copy > p,
+    .hero-note small,
+    .trust-strip small,
+    .section-subtitle,
+    .category-tile p,
+    .product-meta,
+    .price-line del,
+    .detail-price del,
+    .editorial-copy p,
+    .footer-top p,
+    .footer-top a:not(.brand),
+    .footer-bottom,
+    .catalog-banner p,
+    .page-intro p,
+    .admin-top p,
+    .category-filters a,
+    .category-filters span,
+    .clear-filters,
+    .results-top,
+    .empty-state p,
+    .back-link,
+    .detail-rating span,
+    .detail-description,
+    .detail-perks small,
+    .cart-item-info > span,
+    .remove-btn,
+    .order-summary > p,
+    .continue-link,
+    .payment-placeholder small,
+    .success-page p,
+    .auth-form > p,
+    .auth-switch,
+    .demo-note,
+    .account-side > small,
+    .account-links > *,
+    .account-welcome p,
+    .account-cards span,
+    .admin-stats span,
+    .admin-table th,
+    .admin-table td,
+    .admin-demo-note { color: var(--muted); }
+
+    /* Primary text */
+    .main-nav a.active,
+    .main-nav a:hover,
+    .icon-btn,
+    .trust-strip b,
+    .results-top b,
+    .detail-perks b,
+    .form-grid label,
+    .auth-form label,
+    .success-page h1,
+    .account-cards b,
+    .table-product,
+    .auth-switch a { color: var(--text); }
+
+    /* Buttons and accents */
+    .btn-dark {
+        background: var(--accent);
+        color: var(--on-accent);
+    }
+    .btn-dark:hover { background: #bdd1b1; }
+
+    .btn-light {
+        background: var(--text);
+        color: var(--on-accent);
+    }
+
+    .product-tag,
+    .save-btn,
+    .quick-add {
+        background: #121613e6;
+        color: var(--text);
+    }
+
+    .save-btn.saved,
+    .wish-detail.saved,
+    .logout-btn,
+    .table-delete { color: var(--danger); }
+
+    .wish-detail:not(.saved),
+    .quantity-control button,
+    .newsletter button { color: var(--text); }
+
+    .form-error { color: var(--danger) !important; }
+
+    .category-filters a.active,
+    .account-links .selected {
+        background: var(--surface-2);
+        color: var(--text);
+    }
+
+    /* Tinted blocks */
+    .category-tile { background: #232a21; }
+    .category-1 { background: #2d2621; }
+    .category-2 { background: #212923; }
+    .category-3 { background: #2b291f; }
+    .category-symbol { color: var(--accent); }
+
+    .brand-mark,
+    .bag-btn i,
+    .hero-sticker,
+    .account-avatar {
+        background: var(--accent);
+        color: var(--on-accent);
+    }
+
+    /* Slightly dim photos so they don't glare */
+    img { filter: brightness(.88); }
+}
+
+
 :root {
     font-family: 'DM Sans', sans-serif;
     color: #20251f;
@@ -288,8 +494,6 @@ p {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    border-bottom: 1px solid #c7c9bd;
-    padding-bottom: 5px
 }
 
 .hero-note {
@@ -849,7 +1053,7 @@ p {
     gap: 4px
 }
 
-.category-filters button {
+.category-filters a {
     border: 0;
     background: transparent;
     display: flex;
@@ -860,7 +1064,7 @@ p {
     color: #73776e
 }
 
-.category-filters button.active {
+.category-filters a.active {
     background: #e8ebe3;
     color: #344236;
     font-weight: 700
@@ -2065,7 +2269,7 @@ p {
         flex-wrap: wrap
     }
 
-    .category-filters button {
+    .category-filters a {
         border: 1px solid #e7e5dd;
         padding: 8px 10px;
         gap: 8px

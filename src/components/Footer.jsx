@@ -1,4 +1,5 @@
 
+import { Link } from 'react-router';
 import {} from 'lucide-react'
 
 export default function Footer() {
@@ -16,9 +17,9 @@ export default function Footer() {
         </div>
         <div>
           <b>Explore</b>
-          <Link to="shop">Shop all</Link>
-          <Link to="living">Home &amp; living</Link>
-          <Link to="tech">Tech</Link>
+          <Link to="/shop">Shop all</Link>
+          <Link to="/shop/category/living">Home &amp; living</Link>
+          <Link to="/shop/category/tech">Tech</Link>
         </div>
         <div>
           <b>Help</b>

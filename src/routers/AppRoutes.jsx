@@ -7,7 +7,6 @@ import {
   Checkout,
   Auth,
   Account,
-  Admin,
   Layout,
   PageNotFound
 } from "../pages/index";
@@ -17,31 +16,27 @@ import {
   createBrowserRouter,
   createRoutesFromElements,
 } from "react-router";
-import { AuthenticatedRoutes, AuthenticatedLoginRoutes } from "./ProtectedRoutes";
+import { AuthenticatedRoutes, AuthenticatedLoginRoutes } from "./AuthenticatedRoutes";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route path="/" element={<Layout />}>
       <Route index element={<Home />} />
-      <Route path="shop" element={<Products />}>
-        <Route path="fashion" element={<Products />} />
-        <Route path="living" element={<Products />} />
-        <Route path="tech" element={<Products />} />
-      </Route>
-      <Route path="productDetails" element={<ProductDetails />} />
+      <Route path="shop" element={<Products />}/>
+      <Route path="shop/category/:category" element={<Products />}/>
+      <Route path="shop/product/:id" element={<ProductDetails />} />
 
       <Route element={<AuthenticatedLoginRoutes />}>
         <Route path="register" element={<Register />} />
         <Route path="auth" element={<Auth />} />
       </Route>
-
-
-
+      
       <Route element={<AuthenticatedRoutes />}>
         <Route path="cart" element={<Cart />} />
         <Route path="checkout" element={<Checkout />} />
         <Route path="account" element={<Account />} />
-        <Route path="admin" element={<Admin />} />
+        <Route path="account/:menu" element={<Account />} />
+        <Route path="account/:menu" element={<Account />} />
       </Route>
       <Route path="*" element={<PageNotFound />} />
     </Route>,

@@ -1,7 +1,12 @@
-import { NavLink, Link } from "react-router";
-import { Search, UserRound, ShoppingBag } from "lucide-react";
+import { Link } from "react-router";
+import { Search, UserRound, ShoppingBag, Moon, Sun } from "lucide-react";
+import { useTheme } from "../context/themeContext";
 
 export default function Header() {
+
+  const { theme, toggleTheme } = useTheme();
+
+
   return (
     <>
       <div className="announcement">
@@ -15,9 +20,9 @@ export default function Header() {
           </Link>
           <nav className="main-nav">
             <Link to="/shop">Shop all</Link>
-            <Link to="/shop/fashion">Fashion</Link>
-            <Link to="/shop/living">Home &amp; living</Link>
-            <Link to="/shop/tech">Tech</Link>
+            <Link to="/shop/category/fashion">Fashion</Link>
+            <Link to="/shop/category/living">Home &amp; living</Link>
+            <Link to="/shop/category/tech">Tech</Link>
           </nav>
           <div className="search-box">
             <Search size={20} />
@@ -25,6 +30,11 @@ export default function Header() {
             <kbd>↵</kbd>
           </div>
           <div className="nav-actions">
+            <button onClick={toggleTheme}
+            className="icon-btn"
+            aria-label="Toggle theme">
+              {theme === "light" ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
             <Link
               to="/account"
               className="icon-btn account-btn"
