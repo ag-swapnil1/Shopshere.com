@@ -1,20 +1,47 @@
 import { Heart, Search, SlidersHorizontal } from "lucide-react";
-import { useState } from "react";
-import { NavLink } from "react-router";
+import { useEffect, useState } from "react";
+import { NavLink, useParams } from "react-router";
 import ProductCard from "../components/ProductCard";
-import { products } from "../data/products";
+import { products as p } from "../data/products";
+import { useProduct } from "../context/productContext";
+import {
+  getAllProduct,
+  getProductsbyCategory,
+  getProductsById,
+} from "../services/productApi";
+import {Loading} from '../components/Loading'
 
 const categories = [
   { label: "All", to: "/shop", count: 8 },
-  { label: "Fashion", to: "/shop/category/fashion", count: 2 },
-  { label: "Home", to: "/shop/category/living", count: 2 },
-  { label: "Accessories", to: "/shop/category/accessories", count: 2 },
+  { label: "Mens Watches", to: "/shop/category/mens-watches" },
+  { label: "Tablets", to: "/shop/category/tablets"},
+  { label: "Vehicles", to: "/shop/category/vehicle"},
 ];
-
-
 
 export default function Products() {
   const [maxPrice, setMaxPrice] = useState(400);
+
+  const { products, setProducts } = useProduct();
+  const [loading, setLoading] = useState(false);
+
+  const { category } = useParams();
+
+  useEffect(() => {
+    try {
+      setLoading(true);
+      const fetchProducts = async () => {
+        const allPro = category
+          ? await getProductsbyCategory(category)
+          : await getAllProduct();
+        setProducts(allPro);
+      };
+      fetchProducts();
+    } catch (err) {
+      console.log(err);
+    }finally{
+      setLoading(false)
+    }
+  }, [category]);
 
   return (
     <div className="catalog-page">
@@ -41,7 +68,6 @@ export default function Products() {
             {categories.map(({ label, to, count }) => (
               <NavLink key={to} to={to} end>
                 {label}
-                <span>{count}</span>
               </NavLink>
             ))}
           </div>
@@ -71,7 +97,8 @@ export default function Products() {
             </select>
           </div>
           <div className="product-grid">
-            {products.map((product) => (
+            {loading?<Loading />:
+            products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>

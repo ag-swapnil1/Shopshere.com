@@ -6,7 +6,7 @@ export function AuthenticatedRoutes() {
   const { isAuthenticated, loading } = useAuth();
 
   if (loading) {
-    return <div>Checking your session...</div>;
+    return <div className="page-intro"><h1><em>Checking your session...</em></h1></div>;
   }
 
   if (!isAuthenticated) {
@@ -20,8 +20,9 @@ export function AuthenticatedLoginRoutes() {
   const { isAuthenticated, loading } = useAuth();
 
   if (loading) {
-    return <div>Checking your session...</div>;
+    return <div className="page-intro"><h1><em>Checking your session...</em></h1></div>;
   }
+
 
   if (isAuthenticated) {
     return <Navigate to="/account" replace />;

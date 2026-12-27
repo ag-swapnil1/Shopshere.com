@@ -105,3 +105,12 @@ authApiInstance.interceptors.response.use(
     }
   }
 );
+
+
+export const productAllApi = axios.create({
+  baseURL : "https://dummyjson.com"
+})
+
+const refreshProductAllApi = axios.create({
+  baseURL : "https://dummyjson.com"
+})

@@ -3,14 +3,15 @@ import { Link } from "react-router";
 import { Heart } from "lucide-react";
 
 export default function ProductCard({ product }) {
-  const { id, name, category, price, oldPrice, rating, tag, image } = product;
+  const { id, title, category, price, discountPercentage, rating, tag, images } = product;
   const url = `/shop/product/${id}`;
+  const newPrice = price - (discountPercentage * price/100)
 
   return (
     <article className="product-card">
       <div className="product-image-wrap">
         <Link to={url}>
-          <img src={image} alt={name} />
+          <img src={images[0]} alt={name} />
         </Link>
         {tag && <span className="product-tag">{tag}</span>}
         <button type="button" className="save-btn" aria-label="Save">
@@ -23,10 +24,10 @@ export default function ProductCard({ product }) {
           <span>{category}</span>
           <span className="rating">★ {rating}</span>
         </div>
-        <Link to={url} className="product-name">{name}</Link>
+        <Link to={url} className="product-name">{title}</Link>
         <div className="price-line">
-          <b>${price.toFixed(2)}</b>
-          <del>${oldPrice.toFixed(2)}</del>
+          <b>${newPrice.toFixed(2)}</b>
+          <del>${price.toFixed(2)}</del>
         </div>
       </div>
     </article>

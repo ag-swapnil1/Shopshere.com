@@ -20,9 +20,9 @@ export default function Header() {
           </Link>
           <nav className="main-nav">
             <Link to="/shop">Shop all</Link>
-            <Link to="/shop/category/fashion">Fashion</Link>
-            <Link to="/shop/category/living">Home &amp; living</Link>
-            <Link to="/shop/category/tech">Tech</Link>
+            <Link to="/shop/category/mens-shirts">Mens Shirts</Link>
+            <Link to="/shop/category/womens-bags">Womens Bags</Link>
+            <Link to="/shop/category/sunglasses">Sunglasses</Link>
           </nav>
           <div className="search-box">
             <Search size={20} />
