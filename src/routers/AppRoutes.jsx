@@ -36,7 +36,6 @@ const router = createBrowserRouter(
         <Route path="checkout" element={<Checkout />} />
         <Route path="account" element={<Account />} />
         <Route path="account/:menu" element={<Account />} />
-        <Route path="account/:menu" element={<Account />} />
       </Route>
       <Route path="*" element={<PageNotFound />} />
     </Route>,

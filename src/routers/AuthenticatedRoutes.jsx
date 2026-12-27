@@ -1,21 +1,31 @@
-import { Navigate, Outlet } from "react-router"
-import { useAuth } from "../context/authContext"
 
+import { Navigate, Outlet } from "react-router";
+import { useAuth } from "../context/authContext";
 
 export function AuthenticatedRoutes() {
+  const { isAuthenticated, loading } = useAuth();
 
-    const {user} = useAuth()
-    if (user) {
-        return <Outlet />
-    }
-    
-    return <Navigate to="auth" replace />
+  if (loading) {
+    return <div>Checking your session...</div>;
+  }
+
+  if (!isAuthenticated) {
+    return <Navigate to="/auth" replace />;
+  }
+
+  return <Outlet />;
 }
 
-export function AuthenticatedLoginRoutes () {
-    const {user} = useAuth()
+export function AuthenticatedLoginRoutes() {
+  const { isAuthenticated, loading } = useAuth();
 
-    return(
-        (user)?<Navigate to='/account'/>:<Outlet />
-    )
+  if (loading) {
+    return <div>Checking your session...</div>;
+  }
+
+  if (isAuthenticated) {
+    return <Navigate to="/account" replace />;
+  }
+
+  return <Outlet />;
 }

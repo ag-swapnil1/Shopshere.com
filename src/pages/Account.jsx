@@ -21,32 +21,15 @@ const links = [
   { to: "/account/contact", label: "Contact us", Icon: Mail },
 ];
 
-const cards = [
-  {
-    to: "/cart",
-    title: "Your shopping bag",
-    text: "See what's waiting for you.",
-    Icon: ShoppingBag,
-  },
-  {
-    to: "/account/saved",
-    title: "Your saved finds",
-    text: "Keep the good things close.",
-    Icon: Heart,
-  },
-];
+export default function Account() {
 
-export default function Account({
-  user = { name: "Alex", email: "alex@example.com" },
-}) {
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const tab = useParams();
 
   const handleLogout = () => {
-    // const {logout} = useAuth()
     logout();
     navigate("/");
   };
@@ -56,16 +39,16 @@ export default function Account({
       <div className="page-intro">
         <span className="eyebrow">YOUR LITTLE CORNER</span>
         <h1>
-          Hello, <em>{user.name}.</em>
+          Hello, <em>{user?.firstName} {user?.maidenName} {user?.lastName}.</em>
         </h1>
         <p>Everything you need, all in one place.</p>
       </div>
 
       <div className="account-layout">
         <aside className="account-side">
-          <div className="account-avatar">{user.name[0]}</div>
-          <b>{user.name}</b>
-          <small>{user.email}</small>
+          <div className="account-avatar">{user?.firstName[0]}</div>
+          <b>{user?.firstName} {user?.maidenName} {user?.lastName}</b>
+          <small>{user?.email}</small>
 
           <nav className="account-links">
             {links.map(({ to, label, Icon }) => (
@@ -80,12 +63,9 @@ export default function Account({
             ))}
           </nav>
 
-          <Link className="logout-btn" onClick={() => {
-            handleLogout()
-            navigate('/')
-          }}>
+          <button className="logout-btn" onClick={handleLogout}>
             <LogOut size={16} /> Sign out
-          </Link>
+          </button>
         </aside>
 
         {tab.menu === "orders" ? (

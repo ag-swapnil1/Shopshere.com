@@ -20,7 +20,7 @@ export default function Auth() {
 
   const navigate = useNavigate();
 
-  const {setUser} = useAuth()
+  const {login} = useAuth()
 
 
   const [isVisible, setIsVisible] = useState(false);
@@ -31,7 +31,7 @@ export default function Auth() {
       setApiError("");
 
       const user = await loginUser(data);
-      setUser(user);
+      login(user);
 
       navigate("/");
     } catch (error) {
