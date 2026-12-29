@@ -1,10 +1,13 @@
 import { Link, useParams, useNavigate } from "react-router";
-import { Heart, Truck, ShieldCheck, RotateCcw } from "lucide-react";
+import { Truck, ShieldCheck, RotateCcw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getProductsById } from "../services/productApi";
 import { Loading } from "../components/Loading";
 import { useCart } from "../context/cartContext";
 import { useAuth } from "../context/authContext";
+import { useWishlist } from "../context/wishlistContext";
+import { VscHeartFilled } from "react-icons/vsc";
+import { CiHeart } from "react-icons/ci";
 
 export default function ProductDetails() {
   const { id } = useParams();
@@ -12,6 +15,7 @@ export default function ProductDetails() {
   const [quantity, setQuantity] = useState(1);
   const [product, setProduct] = useState();
   const [loading, setLoading] = useState(false);
+  const { wishlist, wishlistDispatch } = useWishlist();
 
   useEffect(() => {
     window.scrollTo({
@@ -81,6 +85,21 @@ export default function ProductDetails() {
     setQuantity((prev) => prev - 1);
   };
 
+  const inWishlist = wishlist.some((item) => item.id === Number(id));
+
+  const handleWishlistBtn = () => {
+    if (!isAuthenticated) {
+      navigate("/auth");
+      return;
+    }
+
+    wishlistDispatch({
+      type: inWishlist ? "REMOVE_WISHLIST" : "ADD_WISHLIST",
+
+      payload: inWishlist ? Number(id) : product,
+    });
+  };
+
   if (loading) {
     return <Loading />;
   }
@@ -147,8 +166,16 @@ export default function ProductDetails() {
                   ).toFixed(2)
                 : "Not In Stock"}
             </button>
-            <button className="wish-detail" aria-label="Save">
-              <Heart size={22} />
+            <button
+              className="wish-detail"
+              aria-label="Save"
+              onClick={handleWishlistBtn}
+            >
+              {!inWishlist ? (
+                <CiHeart size={20} />
+              ) : (
+                <VscHeartFilled size={20} />
+              )}
             </button>
           </div>
           <div className="detail-perks">

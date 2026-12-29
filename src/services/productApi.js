@@ -32,9 +32,3 @@ export const getProductsById = async(id) => {
     )
 
 }
-
-export const getProductSorted = async(category, order)=>{
-    const res = await productAllApi.get(
-        `/product?sortBy=${category}&order=${order}`
-    )
-}

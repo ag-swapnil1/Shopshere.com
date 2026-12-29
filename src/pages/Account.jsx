@@ -1,4 +1,4 @@
-import { Link, Navigate, NavLink, useNavigate, useParams } from "react-router";
+import { NavLink, useNavigate, useParams } from "react-router";
 import {
   UserRound,
   Package,
@@ -12,6 +12,7 @@ import SavedItems from "../components/SavedItems";
 import Contact from "../components/ContactUs";
 import { useAuth } from "../context/authContext";
 import { useCart } from "../context/cartContext";
+import { useWishlist } from "../context/wishlistContext";
 
 const links = [
   { to: "/account", label: "Overview", Icon: UserRound },
@@ -23,7 +24,8 @@ const links = [
 export default function Account() {
 
   const { user, logout } = useAuth();
-  const { dispatch } = useCart()
+  const { dispatch } = useCart();
+  const { wishlistDispatch } = useWishlist();
 
   const navigate = useNavigate();
 
@@ -31,6 +33,7 @@ export default function Account() {
 
   const handleLogout = () => {
     dispatch({type:"CLEAR_CART"})
+    wishlistDispatch({type:"CLEAR_WISHLIST"})
     logout();
     navigate("/");
   };

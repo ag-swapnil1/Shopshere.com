@@ -1,14 +1,31 @@
+/* eslint-disable no-unused-vars */
 // components/ProductCard.jsx
 import { Link, useNavigate } from "react-router";
-import { Heart } from "lucide-react";
 import { useCart } from "../context/cartContext";
 import { useAuth } from "../context/authContext";
+import { useWishlist } from "../context/wishlistContext";
+import { VscHeartFilled } from "react-icons/vsc";
+import { CiHeart } from "react-icons/ci";
 
 export default function ProductCard({ product }) {
   const { dispatch } = useCart();
   const navigate = useNavigate();
+  const { wishlist, wishlistDispatch } = useWishlist();
 
   const { isAuthenticated } = useAuth();
+
+  const {
+    id,
+    title,
+    category,
+    price,
+    discountPercentage,
+    rating,
+    tag,
+    images,
+  } = product;
+  const url = `/shop/product/${id}`;
+  const newPrice = price - (discountPercentage * price) / 100;
 
   const handleCartAdd = (item) => {
     if (!isAuthenticated) {
@@ -24,18 +41,20 @@ export default function ProductCard({ product }) {
     navigate("/cart");
   };
 
-  const {
-    id,
-    title,
-    category,
-    price,
-    discountPercentage,
-    rating,
-    tag,
-    images,
-  } = product;
-  const url = `/shop/product/${id}`;
-  const newPrice = price - (discountPercentage * price) / 100;
+  const inWishlist = wishlist.some((item) => item.id === id);
+
+  const handleWishlistBtn = () => {
+    if (!isAuthenticated) {
+      navigate("/auth");
+      return;
+    }
+
+    wishlistDispatch({
+      type: inWishlist ? "REMOVE_WISHLIST" : "ADD_WISHLIST",
+
+      payload: inWishlist ? id : product,
+    });
+  };
 
   return (
     <article className="product-card">
@@ -44,8 +63,13 @@ export default function ProductCard({ product }) {
           <img src={images[0]} alt={title} />
         </Link>
         {tag && <span className="product-tag">{tag}</span>}
-        <button type="button" className="save-btn" aria-label="Save">
-          <Heart size={18} />
+        <button
+          type="button"
+          className="save-btn"
+          aria-label="Save"
+          onClick={handleWishlistBtn}
+        >
+          {!inWishlist ? <CiHeart size={20} /> : <VscHeartFilled size={20} />}
         </button>
         <button
           type="button"

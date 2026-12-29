@@ -1,17 +1,20 @@
 import { Link } from "react-router";
-import {UserRound, ShoppingBag, Moon, Sun } from "lucide-react";
+import {UserRound, ShoppingBag, Moon, Sun, Heart } from "lucide-react";
 import { useTheme } from "../context/themeContext";
 import { useCart } from "../context/cartContext";
+import { useWishlist } from '../context/wishlistContext'
 
 export default function Header() {
 
   const { theme, toggleTheme } = useTheme();
   const { cart } = useCart()
+  const { wishlist } = useWishlist()
 
   const totalQty = cart.reduce(
     (sum, item) => sum +  item.quantity,
     0,
   );
+
 
 
   return (
@@ -37,16 +40,20 @@ export default function Header() {
             aria-label="Toggle theme">
               {theme === "light" ? <Sun size={20} /> : <Moon size={20} />}
             </button>
+            <Link to="/cart" className="icon-btn bag-btn" aria-label="Bag">
+              <ShoppingBag size={20} />
+              <i>{totalQty}</i>
+            </Link>
+            <Link to='/account/saved' className="icon-btn bag-btn" aria-label="Saved">
+              <Heart size={20}/>
+              <i>{wishlist.length}</i>
+            </Link>
             <Link
               to="/account"
               className="icon-btn account-btn"
               aria-label="Account"
             >
               <UserRound size={20} />
-            </Link>
-            <Link to="/cart" className="icon-btn bag-btn" aria-label="Bag">
-              <ShoppingBag size={20} />
-              <i>{totalQty}</i>
             </Link>
           </div>
         </div>

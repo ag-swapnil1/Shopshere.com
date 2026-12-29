@@ -1,16 +1,12 @@
-import { useState } from "react";
+
 import { Link } from "react-router";
 import ProductCard from "../components/ProductCard";
-import { products } from "../data/products";
+import { useWishlist } from "../context/wishlistContext";
 
 export default function SavedItems() {
-  // Sample saved ids
-  const [savedIds, setSavedIds] = useState([1, 3, 5]);
-  const saved = products.filter((p) => savedIds.includes(p.id));
+  const { wishlist } = useWishlist()
 
-  const remove = (id) => setSavedIds((ids) => ids.filter((x) => x !== id));
-
-  if (saved.length === 0) {
+  if (wishlist.length === 0) {
     return (
       <div className="empty-state">
         <h2>Nothing saved yet.</h2>
@@ -22,12 +18,10 @@ export default function SavedItems() {
 
   return (
     <div className="product-grid min-[951px]:grid-cols-3!">
-      {saved.map((product) => (
+      {wishlist.map((product) => (
         <ProductCard
           key={product.id}
           product={product}
-          saved
-          onToggleSave={() => remove(product.id)}
         />
       ))}
     </div>
