@@ -4,8 +4,6 @@ import {
   Package,
   Heart,
   LogOut,
-  ShoppingBag,
-  ArrowUpRight,
   Mail,
 } from "lucide-react";
 import Overview from "../components/Overview";
@@ -13,6 +11,7 @@ import Orders from "../components/Orders";
 import SavedItems from "../components/SavedItems";
 import Contact from "../components/ContactUs";
 import { useAuth } from "../context/authContext";
+import { useCart } from "../context/cartContext";
 
 const links = [
   { to: "/account", label: "Overview", Icon: UserRound },
@@ -24,12 +23,14 @@ const links = [
 export default function Account() {
 
   const { user, logout } = useAuth();
+  const { dispatch } = useCart()
 
   const navigate = useNavigate();
 
   const tab = useParams();
 
   const handleLogout = () => {
+    dispatch({type:"CLEAR_CART"})
     logout();
     navigate("/");
   };

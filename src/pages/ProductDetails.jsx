@@ -1,7 +1,94 @@
-import { Link } from "react-router";
+import { Link, useParams, useNavigate } from "react-router";
 import { Heart, Truck, ShieldCheck, RotateCcw } from "lucide-react";
+import { useEffect, useState } from "react";
+import { getProductsById } from "../services/productApi";
+import { Loading } from "../components/Loading";
+import { useCart } from "../context/cartContext";
+import { useAuth } from "../context/authContext";
 
 export default function ProductDetails() {
+  const { id } = useParams();
+  const [error, setError] = useState(null);
+  const [quantity, setQuantity] = useState(1);
+  const [product, setProduct] = useState();
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, [id]);
+
+  useEffect(() => {
+    const fetchPro = async () => {
+      try {
+        setError(null);
+        setLoading(true);
+        setQuantity(1);
+        const product = await getProductsById(id);
+        setProduct(product);
+      } catch (err) {
+        setError(err.message || "Something went wrong");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchPro();
+  }, [id]);
+
+  const {
+    category,
+    price,
+    discountPercentage,
+    title,
+    description,
+    stock,
+    thumbnail,
+    rating,
+    tags,
+    images,
+    reviews,
+  } = product || {};
+  const availabilityStatus = stock > 0;
+
+  const increament = () => {
+    if (quantity === stock) return;
+    setQuantity((prev) => prev + 1);
+  };
+
+  const { dispatch } = useCart();
+  const navigate = useNavigate();
+
+  const { isAuthenticated } = useAuth();
+
+  const handleCartAdd = (item) => {
+    if (!isAuthenticated) {
+      navigate("/auth");
+      return;
+    }
+
+    dispatch({
+      type: "ADD_CART",
+      payload: item,
+    });
+
+    navigate("/cart");
+  };
+
+  const decreament = () => {
+    if (quantity === 1) return;
+    setQuantity((prev) => prev - 1);
+  };
+
+  if (loading) {
+    return <Loading />;
+  }
+
+  if (error) {
+    return <div className="error-message">{error}</div>;
+  }
+
   return (
     <div className="detail-page">
       <Link className="back-link" to="/shop">
@@ -9,39 +96,57 @@ export default function ProductDetails() {
       </Link>
       <div className="detail-layout">
         <div className="detail-image">
-          <img
-            src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900&q=85"
-            alt="Studio Wireless Headphones"
-          />
-          <span className="image-index">SHOPSPHERE / OBJECT NO. 001</span>
+          <img src={images?.[0] || thumbnail} alt={title || "Product"} />
+          <span className="image-index">SHOPSPHERE / OBJECT NO. {id}</span>
         </div>
         <div className="detail-info">
-          <span className="eyebrow">Electronics — THE EVERYDAY EDIT</span>
-          <h1>Studio Wireless Headphones</h1>
+          <span className="eyebrow">
+            {tags?.[0]?.toUpperCase() || category?.toUpperCase()} |{" "}
+            {tags?.[1]?.toUpperCase() || category?.toUpperCase()}
+          </span>
+          <h1>{title}</h1>
           <div className="detail-rating">
-            ★★★★★ <span>4.8 · 1284 reviews</span>
+            {"★".repeat(Math.round(rating || 0))}
+            <span>
+              {rating && rating.toFixed(1)} · {reviews && reviews.length}{" "}
+              reviews
+            </span>
           </div>
           <div className="detail-price">
-            $89.99 <del>$119.99</del>
+            ${(price - (discountPercentage * price) / 100).toFixed(2)}{" "}
+            <del>${price}</del>
           </div>
-          <p className="detail-description">
-            A thoughtful everyday essential, chosen for its considered details,
-            lasting quality and effortless feel. Designed to fit right into your
-            life — and stay there.
-          </p>
+          <p className="detail-description">{description}</p>
           <div className="detail-rule" />
           <div className="quantity-row">
             <b>Quantity</b>
             <div className="quantity-control">
-              <button>−</button>
-              <span>1</span>
-              <button>+</button>
+              <button onClick={decreament}>-</button>
+              <span>{quantity}</span>
+              <button onClick={increament}>+</button>
             </div>
           </div>
           <div className="detail-actions">
-            <Link className="btn btn-dark add-btn" to="/cart">
-              Add to bag — $89.99
-            </Link>
+            <button
+              className="btn btn-dark add-btn"
+              onClick={() =>
+                handleCartAdd({
+                  id: id,
+                  title: title,
+                  price: price - (discountPercentage * price) / 100,
+                  image: images[0],
+                  quantity: quantity,
+                })
+              }
+            >
+              {availabilityStatus
+                ? "Add to bag — $" +
+                  (
+                    (price - (discountPercentage * price) / 100) *
+                    quantity
+                  ).toFixed(2)
+                : "Not In Stock"}
+            </button>
             <button className="wish-detail" aria-label="Save">
               <Heart size={22} />
             </button>
@@ -51,7 +156,7 @@ export default function ProductDetails() {
               <Truck size={18} />
               <span>
                 <b>Free shipping</b>
-                <small>On orders over $75</small>
+                <small>On orders over $40</small>
               </span>
             </div>
             <div>
@@ -71,129 +176,6 @@ export default function ProductDetails() {
           </div>
         </div>
       </div>
-      <section className="section related">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">YOU MIGHT ALSO LIKE</span>
-            <h2>
-              More good <em>finds.</em>
-            </h2>
-          </div>
-        </div>
-        <div className="product-grid">
-          <article className="product-card">
-            <div className="product-image-wrap">
-              <Link to="/shop/product/2">
-                <img
-                  src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900&q=85"
-                  alt="Minimal Everyday Backpack"
-                />
-              </Link>
-              <span className="product-tag">Popular</span>
-              <button className="save-btn" aria-label="Save">
-                <Heart size={17} />
-              </button>
-              <button className="quick-add">+ Quick add</button>
-            </div>
-            <div className="product-info">
-              <div className="product-meta">
-                <span>Accessories</span>
-                <span className="rating">★ 4.7</span>
-              </div>
-              <Link to="/shop/product/2" className="product-name">
-                Minimal Everyday Backpack
-              </Link>
-              <div className="price-line">
-                <b>$64.00</b>
-                <del>$79.00</del>
-              </div>
-            </div>
-          </article>
-          <article className="product-card">
-            <div className="product-image-wrap">
-              <Link to="/shop/product/3">
-                <img
-                  src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=85"
-                  alt="Cloud Knit Running Shoes"
-                />
-              </Link>
-              <span className="product-tag">New</span>
-              <button className="save-btn" aria-label="Save">
-                <Heart size={17} />
-              </button>
-              <button className="quick-add">+ Quick add</button>
-            </div>
-            <div className="product-info">
-              <div className="product-meta">
-                <span>Fashion</span>
-                <span className="rating">★ 4.9</span>
-              </div>
-              <Link to="/shop/product/3" className="product-name">
-                Cloud Knit Running Shoes
-              </Link>
-              <div className="price-line">
-                <b>$112.00</b>
-                <del>$140.00</del>
-              </div>
-            </div>
-          </article>
-          <article className="product-card">
-            <div className="product-image-wrap">
-              <Link to="/shop/product/4">
-                <img
-                  src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=85"
-                  alt="Ceramic Pour-over Set"
-                />
-              </Link>
-              <button className="save-btn" aria-label="Save">
-                <Heart size={17} />
-              </button>
-              <button className="quick-add">+ Quick add</button>
-            </div>
-            <div className="product-info">
-              <div className="product-meta">
-                <span>Home</span>
-                <span className="rating">★ 4.6</span>
-              </div>
-              <Link to="/shop/product/4" className="product-name">
-                Ceramic Pour-over Set
-              </Link>
-              <div className="price-line">
-                <b>$42.00</b>
-                <del>$55.00</del>
-              </div>
-            </div>
-          </article>
-          <article className="product-card">
-            <div className="product-image-wrap">
-              <Link to="/shop/product/5">
-                <img
-                  src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900&q=85"
-                  alt="Everyday Analog Watch"
-                />
-              </Link>
-              <span className="product-tag">Limited</span>
-              <button className="save-btn" aria-label="Save">
-                <Heart size={17} />
-              </button>
-              <button className="quick-add">+ Quick add</button>
-            </div>
-            <div className="product-info">
-              <div className="product-meta">
-                <span>Accessories</span>
-                <span className="rating">★ 4.8</span>
-              </div>
-              <Link to="/shop/product/5" className="product-name">
-                Everyday Analog Watch
-              </Link>
-              <div className="price-line">
-                <b>$139.00</b>
-                <del>$179.00</del>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
     </div>
   );
 }

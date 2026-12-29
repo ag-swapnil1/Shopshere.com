@@ -1,10 +1,17 @@
 import { Link } from "react-router";
-import { Search, UserRound, ShoppingBag, Moon, Sun } from "lucide-react";
+import {UserRound, ShoppingBag, Moon, Sun } from "lucide-react";
 import { useTheme } from "../context/themeContext";
+import { useCart } from "../context/cartContext";
 
 export default function Header() {
 
   const { theme, toggleTheme } = useTheme();
+  const { cart } = useCart()
+
+  const totalQty = cart.reduce(
+    (sum, item) => sum +  item.quantity,
+    0,
+  );
 
 
   return (
@@ -24,11 +31,6 @@ export default function Header() {
             <Link to="/shop/category/womens-bags">Womens Bags</Link>
             <Link to="/shop/category/sunglasses">Sunglasses</Link>
           </nav>
-          <div className="search-box">
-            <Search size={20} />
-            <input placeholder="Search for anything..." />
-            <kbd>↵</kbd>
-          </div>
           <div className="nav-actions">
             <button onClick={toggleTheme}
             className="icon-btn"
@@ -44,7 +46,7 @@ export default function Header() {
             </Link>
             <Link to="/cart" className="icon-btn bag-btn" aria-label="Bag">
               <ShoppingBag size={20} />
-              <i>2</i>
+              <i>{totalQty}</i>
             </Link>
           </div>
         </div>

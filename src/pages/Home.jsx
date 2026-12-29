@@ -97,166 +97,36 @@ export default function Home() {
           </Link>
         </div>
         <div className="category-grid">
-          <Link to="shop" className="category-tile category-0">
+          <Link to="shop/category/kitchen-accessories" className="category-tile category-0">
             <span className="category-symbol">⌁</span>
             <div>
-              <h3>Electronics</h3>
+              <h3>Kitchen Accessories</h3>
               <p className='flex justify-between items-center'>Thoughtful tech <ArrowUpRight /></p>
             </div>
             
           </Link>
-          <Link to="shop" className="category-tile category-1">
+          <Link to="shop/category/furniture" className="category-tile category-1">
             <span className="category-symbol">✳</span>
             <div>
-              <h3>Fashion</h3>
+              <h3>Furniture</h3>
               <p className='flex justify-between items-center'>Everyday Essential <ArrowUpRight /></p>
             </div>
           </Link>
-          <Link to='productdetails' className="category-tile category-2">
+          <Link to='shop/category/home-decoration' className="category-tile category-2">
             <span className="category-symbol">⌂</span>
             <div>
-              <h3>Home</h3>
+              <h3>Home Decor</h3>
               <p className='flex justify-between items-center'>Make it yours <ArrowUpRight /></p>
             </div>
           </Link>
-          <Link to="shop"
+          <Link to="shop/category/smartphones"
           className="category-tile category-3">
             <span className="category-symbol">◇</span>
             <div>
-              <h3>Accessories</h3>
+              <h3>Phones</h3>
               <p className='flex justify-between items-center'>Finishing touch <ArrowUpRight /></p>
             </div>
           </Link>
-        </div>
-      </section>
-      <section className="section featured-section">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">THE ONES YOU CAME FOR</span>
-            <h2>
-              Good things, <em>on repeat.</em>
-            </h2>
-            <p className="section-subtitle">
-              A few customer favourites that earn their place.
-            </p>
-          </div>
-          <Link to="shop" className="text-link">
-            Shop everything →
-          </Link>
-        </div>
-        <div className="product-grid">
-          <article className="product-card">
-            <div className="product-image-wrap">
-              <Link to='productdetails'>
-                <img
-                  src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900&q=85"
-                  alt="Studio Wireless Headphones"
-                />
-              </Link>
-              <span className="product-tag">Bestseller</span>
-              <button className="save-btn" aria-label="Save">
-                <Heart size={18}/>
-              </button>
-              <button className="quick-add">+ Quick add</button>
-            </div>
-            <div className="product-info">
-              <div className="product-meta">
-                <span>Electronics</span>
-                <span className="rating">★ 4.8</span>
-              </div>
-              <Link to='productdetails' className="product-name">
-                Studio Wireless Headphones
-              </Link>
-              <div className="price-line">
-                <b>$89.99</b>
-                <del>$119.99</del>
-              </div>
-            </div>
-          </article>
-          <article className="product-card">
-            <div className="product-image-wrap">
-              <Link to='productdetails'>
-                <img
-                  src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900&q=85"
-                  alt="Minimal Everyday Backpack"
-                />
-              </Link>
-              <span className="product-tag">Popular</span>
-              <button className="save-btn" aria-label="Save">
-                <Heart size={18}/>
-              </button>
-              <button className="quick-add">+ Quick add</button>
-            </div>
-            <div className="product-info">
-              <div className="product-meta">
-                <span>Accessories</span>
-                <span className="rating">★ 4.7</span>
-              </div>
-              <Link to='productdetails' className="product-name">
-                Minimal Everyday Backpack
-              </Link>
-              <div className="price-line">
-                <b>$64.00</b>
-                <del>$79.00</del>
-              </div>
-            </div>
-          </article>
-          <article className="product-card">
-            <div className="product-image-wrap">
-              <Link to='productdetails'>
-                <img
-                  src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=85"
-                  alt="Cloud Knit Running Shoes"
-                />
-              </Link>
-              <span className="product-tag">New</span>
-              <button className="save-btn" aria-label="Save">
-                <Heart size={18}/>
-              </button>
-              <button className="quick-add">+ Quick add</button>
-            </div>
-            <div className="product-info">
-              <div className="product-meta">
-                <span>Fashion</span>
-                <span className="rating">★ 4.9</span>
-              </div>
-             <Link to='productdetails' className="product-name">
-                Cloud Knit Running Shoes
-              </Link>
-              <div className="price-line">
-                <b>$112.00</b>
-                <del>$140.00</del>
-              </div>
-            </div>
-          </article>
-          <article className="product-card">
-            <div className="product-image-wrap">
-              <Link to='productdetails'>
-                <img
-                  src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=85"
-                  alt="Ceramic Pour-over Set"
-                />
-              </Link>
-
-              <button className="save-btn" aria-label="Save">
-                <Heart size={18}/>
-              </button>
-              <button className="quick-add">+ Quick add</button>
-            </div>
-            <div className="product-info">
-              <div className="product-meta">
-                <span>Home</span>
-                <span className="rating">★ 4.6</span>
-              </div>
-              <Link to='productdetails' className="product-name">
-                Ceramic Pour-over Set
-              </Link>
-              <div className="price-line">
-                <b>$42.00</b>
-                <del>$55.00</del>
-              </div>
-            </div>
-          </article>
         </div>
       </section>
       <section className="editorial">
@@ -278,7 +148,7 @@ export default function Home() {
             well-made, well-loved pieces that quietly make your everyday a
             little brighter.
           </p>
-          <Link to='productdetails' className="btn btn-dark" >
+          <Link to='/shop' className="btn btn-dark" >
             Meet your new favourites ↗
           </Link>
         </div>

@@ -1,30 +1,33 @@
-import { useState } from "react";
 import { Link } from "react-router";
 import { Trash2 } from "lucide-react";
-import { products } from "../data/products";
+import { useCart } from "../context/cartContext";
+import { useEffect } from "react";
 
 export default function Cart() {
-  const [items, setItems] = useState(() =>
-    products.slice(0, 2).map((p) => ({ ...p, qty: 1 }))
+  const { cart, dispatch } = useCart();
+
+  useEffect(() => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }, [cart]);
+
+  const subtotal = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0,
   );
+  const shipping = subtotal > 40 ? 0 : 8;
 
-  const changeQty = (id, step) =>
-    setItems((list) =>
-      list.map((i) => (i.id === id ? { ...i, qty: Math.max(1, i.qty + step) } : i))
-    );
-
-  const remove = (id) => setItems((list) => list.filter((i) => i.id !== id));
-
-  const subtotal = items.reduce((sum, i) => sum + i.price * i.qty, 0);
-  const shipping = subtotal > 75 ? 0 : 8;
-
-  if (items.length === 0) {
+  if (cart.length === 0) {
     return (
       <div className="cart-page">
         <div className="empty-state">
           <h2>Your bag is empty.</h2>
           <p>Find something you like.</p>
-          <Link to="/shop" className="btn btn-dark">Browse the shop</Link>
+          <Link to="/shop" className="btn btn-dark">
+            Browse the shop
+          </Link>
         </div>
       </div>
     );
@@ -34,26 +37,60 @@ export default function Cart() {
     <div className="cart-page">
       <div className="page-intro">
         <span className="eyebrow">YOUR LITTLE COLLECTION</span>
-        <h1>Shopping <em>bag.</em></h1>
-        <p>{items.length} different {items.length === 1 ? "item" : "items"} — good choices.</p>
+        <h1>
+          Shopping <em>bag.</em>
+        </h1>
+        <p>
+          {cart.length} different {cart.length === 1 ? "item" : "items"} — good
+          choices.
+        </p>
       </div>
 
       <div className="cart-layout">
         <section className="cart-items">
-          {items.map((item) => (
+          {cart.map((item) => (
             <div key={item.id} className="cart-item">
-              <img src={item.image} alt={item.name} />
+              <img src={item.image} alt={item.title} />
               <div className="cart-item-info">
                 <span>{item.category}</span>
-                <h3>{item.name}</h3>
+                <h3>{item.title}</h3>
                 <b>${item.price.toFixed(2)}</b>
                 <div className="quantity-control">
-                  <button onClick={() => changeQty(item.id, -1)} aria-label="Decrease">−</button>
-                  <span>{item.qty}</span>
-                  <button onClick={() => changeQty(item.id, 1)} aria-label="Increase">+</button>
+                  <button
+                    onClick={() =>
+                      dispatch({
+                        type: "DEC_QTY",
+                        payload: item,
+                      })
+                    }
+                    aria-label="Decrease"
+                  >
+                    −
+                  </button>
+                  <span>{item.quantity}</span>
+                  <button
+                    onClick={() =>
+                      dispatch({
+                        type: "INC_QTY",
+                        payload: item,
+                      })
+                    }
+                    aria-label="Increase"
+                  >
+                    +
+                  </button>
                 </div>
               </div>
-              <button className="remove-btn" onClick={() => remove(item.id)} aria-label="Remove">
+              <button
+                className="remove-btn"
+                onClick={() =>
+                  dispatch({
+                    type: "REMOVE_CART",
+                    payload: item,
+                  })
+                }
+                aria-label="Remove"
+              >
                 <Trash2 size={17} />
               </button>
             </div>
@@ -63,14 +100,25 @@ export default function Cart() {
         <aside className="order-summary">
           <span className="eyebrow">THE NUMBERS</span>
           <h2>Order summary</h2>
-          <div><span>Subtotal</span><b>${subtotal.toFixed(2)}</b></div>
-          <div><span>Shipping</span><b>{shipping ? `$${shipping.toFixed(2)}` : "Free"}</b></div>
+          <div>
+            <span>Subtotal</span>
+            <b>${subtotal.toFixed(2)}</b>
+          </div>
+          <div>
+            <span>Shipping</span>
+            <b>{shipping ? `$${shipping.toFixed(2)}` : "Free"}</b>
+          </div>
           <div className="summary-total">
-            <span>Total</span><b>${(subtotal + shipping).toFixed(2)}</b>
+            <span>Total</span>
+            <b>${(subtotal + shipping).toFixed(2)}</b>
           </div>
           {!shipping && <p>Lovely — your shipping is on us.</p>}
-          <Link to="/checkout" className="btn btn-dark checkout-btn">Continue to checkout →</Link>
-          <Link to="/shop" className="continue-link">← Keep exploring</Link>
+          <Link to="/checkout" className="btn btn-dark checkout-btn">
+            Continue to checkout →
+          </Link>
+          <Link to="/shop" className="continue-link">
+            ← Keep exploring
+          </Link>
         </aside>
       </div>
     </div>

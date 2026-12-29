@@ -18,8 +18,8 @@ export default function Footer() {
         <div>
           <b>Explore</b>
           <Link to="/shop">Shop all</Link>
-          <Link to="/shop/category/living">Home &amp; living</Link>
-          <Link to="/shop/category/tech">Tech</Link>
+          <Link to="/shop/category/mens-shoes">Mens Shoes</Link>
+          <Link to="/shop/category/tops">Tops</Link>
         </div>
         <div>
           <b>Help</b>
