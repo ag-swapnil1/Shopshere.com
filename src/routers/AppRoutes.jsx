@@ -17,6 +17,7 @@ import {
   createRoutesFromElements,
 } from "react-router";
 import { AuthenticatedRoutes, AuthenticatedLoginRoutes } from "./AuthenticatedRoutes";
+import Orders from "../pages/Orders";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -36,6 +37,7 @@ const router = createBrowserRouter(
         <Route path="checkout" element={<Checkout />} />
         <Route path="account" element={<Account />} />
         <Route path="account/:menu" element={<Account />} />
+        <Route path="/orders" element ={<Orders/>} />
       </Route>
       <Route path="*" element={<PageNotFound />} />
     </Route>,

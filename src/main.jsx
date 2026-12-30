@@ -6,15 +6,18 @@ import { AuthProvider } from "./context/authContext";
 
 import {CartProvider} from './context/cartContext'
 import { WishlistProvider } from "./context/wishlistContext";
+import { OrderProvider } from "./context/orderContext";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <ThemeProvider>
     <AuthProvider>
-      <CartProvider>
-        <WishlistProvider>
-          <App />
-        </WishlistProvider>
-      </CartProvider>
+      <OrderProvider>
+        <CartProvider>
+          <WishlistProvider>
+            <App />
+          </WishlistProvider>
+        </CartProvider>
+      </OrderProvider>
     </AuthProvider>
   </ThemeProvider>,
 );
