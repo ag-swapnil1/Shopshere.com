@@ -54,7 +54,7 @@ export default function ProductDetails() {
     images,
     reviews,
   } = product || {};
-  const availabilityStatus = stock > 0;
+  const availabilityStatus = stock>0;
 
   const increament = () => {
     if (quantity === stock) return;
@@ -148,9 +148,10 @@ export default function ProductDetails() {
           <div className="detail-actions">
             <button
               className="btn btn-dark add-btn"
+              disabled = {availabilityStatus?false:true}
               onClick={() =>
                 handleCartAdd({
-                  id: id,
+                  id: Number(id),
                   title: title,
                   price: price - (discountPercentage * price) / 100,
                   image: images[0],

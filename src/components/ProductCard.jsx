@@ -23,7 +23,9 @@ export default function ProductCard({ product }) {
     rating,
     tag,
     images,
+    stock
   } = product;
+  const availabilityStatus = stock>0;
   const url = `/shop/product/${id}`;
   const newPrice = price - (discountPercentage * price) / 100;
 
@@ -56,6 +58,8 @@ export default function ProductCard({ product }) {
     });
   };
 
+  if(!availabilityStatus) return
+
   return (
     <article className="product-card">
       <div className="product-image-wrap">
@@ -74,6 +78,7 @@ export default function ProductCard({ product }) {
         <button
           type="button"
           className="quick-add"
+          disabled = {availabilityStatus?false:true}
           onClick={() =>
             handleCartAdd({
               id: id,

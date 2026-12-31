@@ -36,10 +36,10 @@ export default function Contact() {
             <label className="span-2">
               Topic
               <select name="topic">
-                <option>Order help</option>
-                <option>Returns</option>
-                <option>Product question</option>
-                <option>Something else</option>
+                <option value="order-help">Order help</option>
+                <option value="returns">Returns</option>
+                <option value="product-question">Product question</option>
+                <option value="something-else">Something else</option>
               </select>
             </label>
             <label className="span-2">

@@ -99,11 +99,11 @@ export default function Products() {
 
     switch (sort) {
       case "low-high":
-        result.sort((a, b) => a.price - b.price);
+        result.sort((a, b) => (a.price - a.price * a.discountPercentage/100) - (b.price - b.price * b.discountPercentage/100));
         break;
 
       case "high-low":
-        result.sort((a, b) => b.price - a.price);
+        result.sort((a, b) => (b.price - b.price * b.discountPercentage/100) - (a.price - a.price * a.discountPercentage/100));
         break;
 
       case "top-rated":

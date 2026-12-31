@@ -58,7 +58,6 @@ export const AuthProvider = ({ children }) => {
     setAccessToken(null);
   };
 
-  // Restore and verify the saved session.
   useEffect(() => {
     let isMounted = true;
 
@@ -79,7 +78,6 @@ export const AuthProvider = ({ children }) => {
       } catch (error) {
         const status = error.response?.status;
 
-        // Invalid or expired session that could not be refreshed.
         if ([401, 403].includes(status)) {
           logout();
         }
@@ -132,7 +130,6 @@ export const AuthProvider = ({ children }) => {
     };
   }, []);
 
-  // Persist user information.
   useEffect(() => {
     if (user) {
       localStorage.setItem("user", JSON.stringify(user));

@@ -5,26 +5,43 @@ import { Banknote, Smartphone, CheckCircle } from "lucide-react";
 import { useCart } from "../context/cartContext";
 import locationData from "../data/locationData";
 import { useOrder } from "../context/orderContext";
+import { checkoutSchema } from "../validate/zodvalid";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 
 export default function Checkout() {
   const { cart, dispatch } = useCart();
   const { ordersDispatch } = useOrder();
 
-  const [paymentMethod, setPaymentMethod] = useState("cod");
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [placedOrderId, setPlacedOrderId] = useState("");
+  const [placedPaymentMethod, setPlacedPaymentMethod] = useState("cod");
 
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    address: "",
-    country: "India",
-    state: "",
-    city: "",
-    postalCode: "",
-    upiId: "",
+  const {
+    register,
+    handleSubmit,
+    watch,
+    setValue,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(checkoutSchema),
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      email: "",
+      address: "",
+      country: "India",
+      state: "",
+      city: "",
+      postalCode: "",
+      upiId: "",
+      paymentMethod: "cod",
+    },
   });
+
+  const paymentMethod = watch("paymentMethod");
+  const selectedCountry = watch("country");
+  const selectedState = watch("state");
 
   const subtotal = cart.reduce(
     (sum, item) => sum + item.price * item.quantity,
@@ -35,41 +52,13 @@ export default function Checkout() {
   const total = subtotal + shipping;
 
   const availableStates = Object.keys(
-    locationData[formData.country] || {}
+    locationData[selectedCountry] || {}
   );
 
   const availableCities =
-    locationData[formData.country]?.[formData.state] || [];
+    locationData[selectedCountry]?.[selectedState] || [];
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleCountryChange = (e) => {
-    setFormData((prev) => ({
-      ...prev,
-      country: e.target.value,
-      state: "",
-      city: "",
-    }));
-  };
-
-  const handleStateChange = (e) => {
-    setFormData((prev) => ({
-      ...prev,
-      state: e.target.value,
-      city: "",
-    }));
-  };
-
-  const handleOrder = (e) => {
-    e.preventDefault();
-
+  const handleOrder = (data) => {
     const deliveryDate = new Date();
     deliveryDate.setDate(deliveryDate.getDate() + 5);
 
@@ -79,23 +68,24 @@ export default function Checkout() {
       items: [...cart],
 
       customer: {
-        name: `${formData.firstName} ${formData.lastName}`.trim(),
-        email: formData.email,
+        name: `${data.firstName} ${data.lastName}`.trim(),
+        email: data.email,
 
         address: [
-          formData.address,
-          formData.city,
-          formData.state,
-          formData.country,
-          formData.postalCode,
+          data.address,
+          data.city,
+          data.state,
+          data.country,
+          data.postalCode,
         ]
           .filter(Boolean)
           .join(", "),
       },
 
       payment: {
-        method: paymentMethod,
-        upiId: paymentMethod === "upi" ? formData.upiId : null,
+        method: data.paymentMethod,
+        upiId:
+          data.paymentMethod === "upi" ? data.upiId : null,
         status: "pending",
       },
 
@@ -115,13 +105,13 @@ export default function Checkout() {
     });
 
     setPlacedOrderId(newOrder.id);
+    setPlacedPaymentMethod(data.paymentMethod);
 
     dispatch({ type: "CLEAR_CART" });
 
     setOrderPlaced(true);
   };
 
-  // ORDER SUCCESS SCREEN
   if (orderPlaced) {
     return (
       <div className="checkout-page">
@@ -145,7 +135,7 @@ export default function Checkout() {
 
           <p>
             <strong>Payment:</strong>{" "}
-            {paymentMethod === "cod"
+            {placedPaymentMethod === "cod"
               ? "Cash on Delivery"
               : "UPI"}
           </p>
@@ -164,7 +154,6 @@ export default function Checkout() {
     );
   }
 
-  // EMPTY CART
   if (cart.length === 0) {
     return <Navigate to="/cart" replace />;
   }
@@ -186,7 +175,10 @@ export default function Checkout() {
       </div>
 
       <div className="checkout-layout">
-        <form className="checkout-form" onSubmit={handleOrder}>
+        <form
+          className="checkout-form"
+          onSubmit={handleSubmit(handleOrder)}
+        >
           <h2>Delivery details</h2>
 
           <div className="form-grid">
@@ -194,59 +186,67 @@ export default function Checkout() {
               First name
               <input
                 type="text"
-                name="firstName"
                 placeholder="First name"
-                value={formData.firstName}
-                onChange={handleChange}
-                required
+                {...register("firstName")}
               />
+              {errors.firstName && (
+                <small className="form-error">
+                  {errors.firstName.message}
+                </small>
+              )}
             </label>
 
             <label>
               Last name
               <input
                 type="text"
-                name="lastName"
                 placeholder="Last name"
-                value={formData.lastName}
-                onChange={handleChange}
-                required
+                {...register("lastName")}
               />
+              {errors.lastName && (
+                <small className="form-error">
+                  {errors.lastName.message}
+                </small>
+              )}
             </label>
 
             <label className="span-2">
               Email address
               <input
                 type="email"
-                name="email"
                 placeholder="Email address"
-                value={formData.email}
-                onChange={handleChange}
-                required
+                {...register("email")}
               />
+              {errors.email && (
+                <small className="form-error">
+                  {errors.email.message}
+                </small>
+              )}
             </label>
 
             <label className="span-2">
               Street address
               <input
                 type="text"
-                name="address"
                 placeholder="Street address"
-                value={formData.address}
-                onChange={handleChange}
-                required
+                {...register("address")}
               />
+              {errors.address && (
+                <small className="form-error">
+                  {errors.address.message}
+                </small>
+              )}
             </label>
-
-            {/* COUNTRY */}
 
             <label className="span-2">
               Country
               <select
-                name="country"
-                value={formData.country}
-                onChange={handleCountryChange}
-                required
+                {...register("country", {
+                  onChange: () => {
+                    setValue("state", "");
+                    setValue("city", "");
+                  },
+                })}
               >
                 {Object.keys(locationData).map((country) => (
                   <option key={country} value={country}>
@@ -254,17 +254,22 @@ export default function Checkout() {
                   </option>
                 ))}
               </select>
-            </label>
 
-            {/* STATE */}
+              {errors.country && (
+                <small className="form-error">
+                  {errors.country.message}
+                </small>
+              )}
+            </label>
 
             <label>
               State / Region
               <select
-                name="state"
-                value={formData.state}
-                onChange={handleStateChange}
-                required
+                {...register("state", {
+                  onChange: () => {
+                    setValue("city", "");
+                  },
+                })}
               >
                 <option value="">Select State</option>
 
@@ -274,19 +279,17 @@ export default function Checkout() {
                   </option>
                 ))}
               </select>
-            </label>
 
-            {/* CITY */}
+              {errors.state && (
+                <small className="form-error">
+                  {errors.state.message}
+                </small>
+              )}
+            </label>
 
             <label>
               City
-              <select
-                name="city"
-                value={formData.city}
-                onChange={handleChange}
-                disabled={!formData.state}
-                required
-              >
+              <select {...register("city")}>
                 <option value="">Select City</option>
 
                 {availableCities.map((city) => (
@@ -295,36 +298,47 @@ export default function Checkout() {
                   </option>
                 ))}
               </select>
-            </label>
 
-            {/* POSTAL CODE */}
+              {errors.city && (
+                <small className="form-error">
+                  {errors.city.message}
+                </small>
+              )}
+            </label>
 
             <label className="span-2">
               Postal code
               <input
                 type="text"
-                name="postalCode"
-                placeholder="Postal code"
-                value={formData.postalCode}
-                onChange={handleChange}
-                required
+                inputMode="numeric"
+                placeholder="6-digit PIN code"
+                {...register("postalCode")}
               />
+
+              {errors.postalCode && (
+                <small className="form-error">
+                  {errors.postalCode.message}
+                </small>
+              )}
             </label>
           </div>
 
-          {/* PAYMENT */}
-
-          <h2 className="payment-heading">Payment method</h2>
+          <h2 className="payment-heading">
+            Payment method
+          </h2>
 
           <div className="payment-options">
-            {/* COD */}
-
             <button
               type="button"
               className={`payment-option ${
                 paymentMethod === "cod" ? "selected" : ""
               }`}
-              onClick={() => setPaymentMethod("cod")}
+              aria-pressed={paymentMethod === "cod"}
+              onClick={() =>
+                setValue("paymentMethod", "cod", {
+                  shouldValidate: true,
+                })
+              }
             >
               <Banknote size={30} />
 
@@ -338,14 +352,17 @@ export default function Checkout() {
               </span>
             </button>
 
-            {/* UPI */}
-
             <button
               type="button"
               className={`payment-option ${
                 paymentMethod === "upi" ? "selected" : ""
               }`}
-              onClick={() => setPaymentMethod("upi")}
+              aria-pressed={paymentMethod === "upi"}
+              onClick={() =>
+                setValue("paymentMethod", "upi", {
+                  shouldValidate: true,
+                })
+              }
             >
               <Smartphone size={30} />
 
@@ -360,20 +377,21 @@ export default function Checkout() {
             </button>
           </div>
 
-          {/* UPI DETAILS */}
-
           {paymentMethod === "upi" && (
             <div className="upi-details">
               <label>
                 UPI ID
                 <input
                   type="text"
-                  name="upiId"
                   placeholder="example@upi"
-                  value={formData.upiId}
-                  onChange={handleChange}
-                  required
+                  {...register("upiId")}
                 />
+
+                {errors.upiId && (
+                  <small className="form-error">
+                    {errors.upiId.message}
+                  </small>
+                )}
               </label>
 
               <small>
@@ -393,13 +411,14 @@ export default function Checkout() {
 
           <button
             type="submit"
+            disabled={isSubmitting}
             className="btn btn-dark checkout-submit"
           >
-            Place demo order →
+            {isSubmitting
+              ? "Order Processing..."
+              : "Place demo order →"}
           </button>
         </form>
-
-        {/* ORDER SUMMARY */}
 
         <aside className="order-summary">
           <span className="eyebrow">YOUR PICKS</span>

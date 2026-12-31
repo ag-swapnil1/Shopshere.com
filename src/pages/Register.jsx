@@ -1,6 +1,35 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import { UserRound, Mail, LockKeyhole, Eye, EyeOff } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { useState } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { signupSchema } from "../validate/zodvalid";
 
 export default function Register() {
+  const navigate = useNavigate();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    defaultValues: {
+      name: "",
+      email: "",
+      password: "",
+    },
+    resolver: zodResolver(signupSchema),
+  });
+
+  const [isVisible, setIsVisible] = useState(false);
+
+  const onSubmit = (data) => {
+    alert("Account Created! But can't login! server issue");
+    alert(
+      `Name : ${data.name}\nEmail : ${data.email}\nPassword : ${data.password}`,
+    );
+    navigate("/auth");
+  };
+
   return (
     <div className="auth-page">
       <div className="auth-art">
@@ -22,69 +51,63 @@ export default function Register() {
           <span className="eyebrow">JOIN THE GOOD SIDE</span>
           <h1>Make yourself at home.</h1>
           <p>Create an account and save the things you love.</p>
-          <div>
+          <form onSubmit={handleSubmit(onSubmit)}>
             <label>
               Your name
               <div className="input-icon">
-                <svg
-                  width="17"
-                  height="17"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <circle cx="12" cy="8" r="5" />{" "}
-                  <path d="M20 21a8 8 0 0 0-16 0" />
-                </svg>
-                <input type="text" placeholder="Your name" />
+                <UserRound />
+                <input
+                  autoComplete="off"
+                  placeholder="Your name"
+                  {...register("name", { required: "Name is required" })}
+                />
               </div>
+              {errors.name && (
+                <p className="form-error">{errors.name.message}</p>
+              )}
             </label>
             <label>
               Email address
               <div className="input-icon">
-                <svg
-                  width="17"
-                  height="17"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <rect width="20" height="16" x="2" y="4" rx="2" />{" "}
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-                <input type="email" placeholder="Email address" />
+                <Mail />
+                <input
+                  autoComplete="off"
+                  placeholder="Email address"
+                  {...register("email", { required: "Email is required" })}
+                />
               </div>
+              {errors.email && (
+                <p className="form-error">{errors.email.message}</p>
+              )}
             </label>
             <label>
               Password
               <div className="input-icon">
-                <svg
-                  width="17"
-                  height="17"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+                <LockKeyhole />
+                <input
+                  type={isVisible ? "text" : "password"}
+                  placeholder="Password"
+                  {...register("password", {
+                    required: "Password is required",
+                  })}
+                />
+                c
+                <div
+                  onClick={() => {
+                    setIsVisible((prev) => !prev);
+                  }}
                 >
-                  <circle cx="12" cy="16" r="1" />{" "}
-                  <rect x="3" y="10" width="18" height="12" rx="2" />{" "}
-                  <path d="M7 10V7a5 5 0 0 1 10 0v3" />
-                </svg>
-                <input type="password" placeholder="Password" />
+                  {isVisible ? <EyeOff /> : <Eye />}
+                </div>
               </div>
+              {errors.password && (
+                <p className="form-error">{errors.password.message}</p>
+              )}
             </label>
-            <Link className="btn btn-dark auth-submit" to="/account">
-              Create account ↗
-            </Link>
-          </div>
+            <button className="btn btn-dark auth-submit" type="submit">
+              {isSubmitting ? "Creating Account" : "Create account ↗"}
+            </button>
+          </form>
           <div className="auth-switch">
             Already have an account? <Link to="/auth">Sign in</Link>
           </div>

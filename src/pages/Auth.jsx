@@ -1,10 +1,11 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import { loginUser } from "../services/authApi";
 import { useForm } from "react-hook-form";
 import { useAuth } from "../context/authContext";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { loginSchema } from "../validate/zodvalid";
 
 export default function Auth() {
   const {
@@ -12,6 +13,7 @@ export default function Auth() {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm({
+    resolver: zodResolver(loginSchema),
     defaultValues: {
       username: "",
       password: "",
@@ -20,8 +22,7 @@ export default function Auth() {
 
   const navigate = useNavigate();
 
-  const {login} = useAuth()
-
+  const { login } = useAuth();
 
   const [isVisible, setIsVisible] = useState(false);
   const [apiError, setApiError] = useState("");
@@ -36,7 +37,7 @@ export default function Auth() {
       navigate("/");
     } catch (error) {
       setApiError(
-        error.response?.data?.message || "Login failed. Please try again."
+        error.response?.data?.message || "Login failed. Please try again.",
       );
     }
   };
@@ -51,7 +52,9 @@ export default function Auth() {
         <div className="auth-art-copy">
           <span className="eyebrow">GOOD THINGS START HERE</span>
           <h2>
-            A little more<br /><em>you, every day.</em>
+            A little more
+            <br />
+            <em>you, every day.</em>
           </h2>
         </div>
       </div>
@@ -71,9 +74,7 @@ export default function Auth() {
                   type="text"
                   placeholder="Username"
                   autoComplete="off"
-                  {...register("username", {
-                    required: "Username is required",
-                  })}
+                  {...register("username")}
                 />
               </div>
               {errors.username && (
@@ -89,9 +90,7 @@ export default function Auth() {
                   type={isVisible ? "text" : "password"}
                   placeholder="Password"
                   autoComplete="current-password"
-                  {...register("password", {
-                    required: "Password is required",
-                  })}
+                  {...register("password")}
                 />
 
                 <span onClick={() => setIsVisible((prev) => !prev)}>
