@@ -17,12 +17,10 @@ const getInitial = () => {
 
 const orderReducer = (state, action) => {
   switch (action.type) {
-    // PLACE NEW ORDER
     case "ORDER_PLACED": {
       return [...state, action.payload];
     }
 
-    // CANCEL ORDER
     case "CANCEL_ORDER": {
       return state.map((order) =>
         order.id === action.payload.id
@@ -35,33 +33,6 @@ const orderReducer = (state, action) => {
       );
     }
 
-    // // UPDATE ORDER STATUS
-    // case "UPDATE_ORDER_STATUS": {
-    //   return state.map((order) =>
-    //     order.id === action.payload.id
-    //       ? {
-    //           ...order,
-    //           status: action.payload.status,
-    //         }
-    //       : order
-    //   );
-    // }
-
-    // // UPDATE PAYMENT STATUS
-    // case "UPDATE_PAYMENT_STATUS": {
-    //   return state.map((order) =>
-    //     order.id === action.payload.id
-    //       ? {
-    //           ...order,
-    //           payment: {
-    //             ...order.payment,
-    //             status: action.payload.status,
-    //           },
-    //         }
-    //       : order
-    //   );
-    // }
-
     default:
       return state;
   }
@@ -70,7 +41,6 @@ const orderReducer = (state, action) => {
 export const OrderProvider = ({ children }) => {
   const [orders, ordersDispatch] = useReducer(orderReducer, [], getInitial);
 
-  // SAVE ORDERS TO LOCAL STORAGE
   useEffect(() => {
     localStorage.setItem("orderedProduct", JSON.stringify(orders));
   }, [orders]);

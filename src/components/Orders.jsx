@@ -1,7 +1,7 @@
 
 import { Link } from "react-router";
 import { useOrder } from "../context/orderContext";
-import { Package, ShoppingBag } from "lucide-react";
+import {  ShoppingBag } from "lucide-react";
 
 export default function Orders() {
   const { orders } = useOrder();

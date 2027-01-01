@@ -1,5 +1,5 @@
-/* eslint-disable no-unused-vars */
-// components/ProductCard.jsx
+
+
 import { Link, useNavigate } from "react-router";
 import { useCart } from "../context/cartContext";
 import { useAuth } from "../context/authContext";

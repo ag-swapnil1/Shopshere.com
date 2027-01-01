@@ -5,7 +5,6 @@ export const getAllProduct = async() => {
         "/products"
     )
     
-    // console.log(res.data.products)
     return (
         res.data.products
     )

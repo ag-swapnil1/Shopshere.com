@@ -95,7 +95,6 @@ export const AuthProvider = ({ children }) => {
     };
   }, []);
 
-  // Synchronize refreshed access tokens with React state.
   useEffect(() => {
     const handleTokenRefresh = () => {
       setAccessToken(
